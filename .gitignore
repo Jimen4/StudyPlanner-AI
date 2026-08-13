@@ -1,0 +1,36 @@
+# Node / Frontend Dependencies & Build Output
+node_modules/
+**/node_modules/
+dist/
+**/dist/
+build/
+.output/
+.vite/
+*.log
+
+# C# .NET / Backend Compiled Binaries & Temp Files
+bin/
+**/bin/
+obj/
+**/obj/
+.vs/
+**/.vs/
+*.user
+*.userosscache
+*.sln.docstates
+*.suo
+*.userprefs
+*.db
+*.sqlite
+*.sqlite-journal
+
+# IDE & OS Files
+.DS_Store
+Thumbs.db
+.vscode/
+!.vscode/extensions.json
+.idea/
+
+# Scratch & Brain Temp
+scratch/
+.system_generated/

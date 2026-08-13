@@ -1,0 +1,1883 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="description" content="StudyPlanner AI - Asistente Académico Inteligente para gestión de tareas, exámenes, horarios y optimización de estudio.">
+  <title>StudyPlanner AI - Asistente Académico Profesional</title>
+  
+  <!-- Google Fonts: Plus Jakarta Sans & Outfit -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- FontAwesome 6.4 Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <style>
+    :root {
+      --font-main: 'Plus Jakarta Sans', sans-serif;
+      --font-display: 'Outfit', sans-serif;
+      
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --secondary: #7c3aed;
+      --secondary-hover: #6d28d9;
+      --accent: #38bdf8;
+      --success: #10b981;
+      --warning: #f59e0b;
+      --danger: #ef4444;
+      
+      /* Dark Mode Tokens */
+      --bg-gradient: radial-gradient(circle at 50% -20%, #1e1b4b 0%, #0f172a 60%, #020617 100%);
+      --bg-color: #0f172a;
+      --card-bg: rgba(30, 41, 59, 0.7);
+      --card-border: rgba(255, 255, 255, 0.12);
+      --card-hover-border: rgba(56, 189, 248, 0.4);
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --input-bg: rgba(15, 23, 42, 0.7);
+      --header-bg: rgba(15, 23, 42, 0.85);
+      --shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.5);
+      --glass-glow: 0 0 20px rgba(37, 99, 235, 0.15);
+    }
+
+    [data-theme="light"] {
+      --bg-gradient: radial-gradient(circle at 50% -20%, #e0e7ff 0%, #f1f5f9 60%, #f8fafc 100%);
+      --bg-color: #f8fafc;
+      --card-bg: rgba(255, 255, 255, 0.85);
+      --card-border: rgba(0, 0, 0, 0.08);
+      --card-hover-border: rgba(37, 99, 235, 0.3);
+      --text-main: #0f172a;
+      --text-muted: #64748b;
+      --input-bg: rgba(241, 245, 249, 0.9);
+      --header-bg: rgba(255, 255, 255, 0.9);
+      --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.08);
+      --glass-glow: 0 0 20px rgba(37, 99, 235, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    body {
+      font-family: var(--font-main);
+      background: var(--bg-gradient);
+      background-attachment: fixed;
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
+
+    /* Glassmorphism Card System */
+    .glass {
+      background: var(--card-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--card-border);
+      border-radius: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .glass:hover {
+      box-shadow: var(--shadow), var(--glass-glow);
+    }
+
+    .gradient-text {
+      background: linear-gradient(135deg, var(--accent), #a855f7);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* Top Navigation Header */
+    header.main-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--header-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--card-border);
+      padding: 0.85rem 1.8rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      font-weight: 800;
+      text-decoration: none;
+      color: var(--text-main);
+      letter-spacing: -0.5px;
+    }
+
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 1.2rem;
+      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.4);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .btn-icon {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      color: var(--text-main);
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 1.05rem;
+      position: relative;
+    }
+
+    .btn-icon:hover {
+      transform: translateY(-2px);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .badge-count {
+      position: absolute;
+      top: -3px;
+      right: -3px;
+      background: var(--danger);
+      color: white;
+      font-size: 0.72rem;
+      font-weight: 800;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid var(--bg-color);
+    }
+
+    /* Layout Body */
+    .app-layout {
+      display: flex;
+      flex: 1;
+      max-width: 1440px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 1.8rem;
+      gap: 1.8rem;
+    }
+
+    /* Sidebar Navigation */
+    aside.sidebar {
+      width: 270px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      height: fit-content;
+      position: sticky;
+      top: 85px;
+      padding: 14px;
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 12px 18px;
+      border-radius: 14px;
+      color: var(--text-muted);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      border: 1px solid transparent;
+    }
+
+    .nav-item:hover {
+      color: var(--text-main);
+      background: rgba(37, 99, 235, 0.1);
+      transform: translateX(4px);
+    }
+
+    .nav-item.active {
+      color: white;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      box-shadow: 0 4px 18px rgba(37, 99, 235, 0.35);
+    }
+
+    .nav-item i {
+      font-size: 1.15rem;
+      width: 24px;
+      text-align: center;
+    }
+
+    /* Main Content View Container */
+    main.view-container {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .view-page {
+      display: none;
+      animation: pageIn 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .view-page.active {
+      display: block;
+    }
+
+    @keyframes pageIn {
+      from { opacity: 0; transform: translateY(12px) scale(0.99); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* Common Typography & Titles */
+    .page-title {
+      font-family: var(--font-display);
+      font-size: 1.75rem;
+      font-weight: 800;
+      margin-bottom: 0.3rem;
+      letter-spacing: -0.5px;
+    }
+
+    .page-subtitle {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      margin-bottom: 1.6rem;
+    }
+
+    /* Interactive Metric Cards */
+    .grid-metrics {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 1.2rem;
+      margin-bottom: 1.6rem;
+    }
+
+    .metric-card {
+      padding: 1.4rem;
+      display: flex;
+      align-items: center;
+      gap: 1.1rem;
+      cursor: pointer;
+      border: 1px solid var(--card-border);
+    }
+
+    .metric-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--card-hover-border);
+    }
+
+    .metric-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      flex-shrink: 0;
+    }
+
+    .metric-val {
+      font-family: var(--font-display);
+      font-size: 1.85rem;
+      font-weight: 800;
+      line-height: 1.1;
+    }
+
+    .metric-label {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      font-weight: 600;
+      margin-top: 2px;
+    }
+
+    /* Buttons */
+    .btn {
+      padding: 11px 20px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      border: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      font-family: inherit;
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: white;
+      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.35);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(124, 58, 237, 0.45);
+    }
+
+    .btn-secondary {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      color: var(--text-main);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .btn-danger {
+      background: rgba(239, 68, 68, 0.15);
+      color: #f87171;
+      border: 1px solid rgba(239, 68, 68, 0.3);
+    }
+
+    .btn-danger:hover {
+      background: var(--danger);
+      color: white;
+    }
+
+    .btn-sm {
+      padding: 6px 12px;
+      font-size: 0.8rem;
+      border-radius: 8px;
+    }
+
+    /* Form Controls */
+    .form-group {
+      margin-bottom: 1.25rem;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: var(--text-main);
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 12px 15px;
+      border-radius: 12px;
+      background: var(--input-bg);
+      border: 1px solid var(--card-border);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.95rem;
+      outline: none;
+    }
+
+    .form-control:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.25);
+    }
+
+    /* Cards & Lists */
+    .card-item {
+      padding: 1.3rem;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.2rem;
+      border: 1px solid var(--card-border);
+    }
+
+    .card-item:hover {
+      border-color: var(--card-hover-border);
+    }
+
+    .tag-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .badge-alta { background: rgba(239, 68, 68, 0.2); color: #f87171; border: 1px solid rgba(239, 68, 68, 0.3); }
+    .badge-media { background: rgba(245, 158, 11, 0.2); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.3); }
+    .badge-baja { background: rgba(16, 185, 129, 0.2); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.3); }
+
+    /* Modals System */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.75);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      z-index: 1000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1.2rem;
+      animation: modalFade 0.2s ease;
+    }
+
+    .modal-overlay.active {
+      display: flex;
+    }
+
+    @keyframes modalFade {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .modal-content {
+      width: 100%;
+      max-width: 540px;
+      padding: 2rem;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.5rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--card-border);
+    }
+
+    .modal-title {
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      font-weight: 800;
+    }
+
+    .close-modal {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-size: 1.4rem;
+      cursor: pointer;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .close-modal:hover {
+      background: rgba(255, 255, 255, 0.1);
+      color: var(--text-main);
+    }
+
+    /* Progress bar */
+    .progress-bar-bg {
+      width: 100%;
+      height: 12px;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 6px;
+      overflow: hidden;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--primary), var(--secondary));
+      border-radius: 6px;
+      transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    /* Toast Notification System */
+    .toast-container {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 2000;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      pointer-events: none;
+    }
+
+    .toast-message {
+      pointer-events: auto;
+      padding: 14px 20px;
+      border-radius: 14px;
+      background: var(--card-bg);
+      border: 1px solid var(--primary);
+      color: var(--text-main);
+      font-weight: 700;
+      font-size: 0.9rem;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      animation: toastIn 0.3s ease;
+    }
+
+    @keyframes toastIn {
+      from { opacity: 0; transform: translateY(20px) scale(0.9); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* Mobile Bottom Bar */
+    .mobile-bottom-bar {
+      display: none;
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: var(--header-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-top: 1px solid var(--card-border);
+      padding: 10px 12px;
+      z-index: 99;
+      justify-content: space-around;
+    }
+
+    .mobile-nav-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      color: var(--text-muted);
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .mobile-nav-item.active {
+      color: var(--primary);
+    }
+
+    .mobile-nav-item i {
+      font-size: 1.25rem;
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      aside.sidebar { display: none; }
+      .mobile-bottom-bar { display: flex; }
+      .app-layout { padding: 1.2rem; padding-bottom: 90px; }
+      header.main-header { padding: 0.8rem 1.2rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- Top Header -->
+  <header class="main-header">
+    <a href="#" class="brand" onclick="switchTab('dashboard')">
+      <div class="brand-icon">
+        <i class="fa-solid fa-graduation-cap"></i>
+      </div>
+      <span>StudyPlanner <span class="gradient-text">AI</span></span>
+    </a>
+
+    <div class="header-actions">
+      <button class="btn-icon" id="themeToggleBtn" title="Cambiar Modo Oscuro/Claro">
+        <i class="fa-solid fa-moon" id="themeIcon"></i>
+      </button>
+      <button class="btn-icon" onclick="switchTab('notifications')" title="Notificaciones">
+        <i class="fa-solid fa-bell"></i>
+        <span class="badge-count" id="notifBadgeCount">0</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- App Main Layout -->
+  <div class="app-layout">
+    
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar glass">
+      <a class="nav-item active" onclick="switchTab('dashboard')" data-tab="dashboard">
+        <i class="fa-solid fa-chart-pie"></i> Dashboard
+      </a>
+      <a class="nav-item" onclick="switchTab('tasks')" data-tab="tasks">
+        <i class="fa-solid fa-list-check"></i> Tareas
+      </a>
+      <a class="nav-item" onclick="switchTab('exams')" data-tab="exams">
+        <i class="fa-solid fa-file-pen"></i> Exámenes
+      </a>
+      <a class="nav-item" onclick="switchTab('subjects')" data-tab="subjects">
+        <i class="fa-solid fa-book-bookmark"></i> Materias
+      </a>
+      <a class="nav-item" onclick="switchTab('schedule')" data-tab="schedule">
+        <i class="fa-solid fa-calendar-days"></i> Horario
+      </a>
+      <a class="nav-item" onclick="switchTab('ai')" data-tab="ai">
+        <i class="fa-solid fa-wand-magic-sparkles"></i> Planificador IA
+      </a>
+      <a class="nav-item" onclick="switchTab('notifications')" data-tab="notifications">
+        <i class="fa-solid fa-bell"></i> Notificaciones
+      </a>
+      <a class="nav-item" onclick="switchTab('profile')" data-tab="profile">
+        <i class="fa-solid fa-sliders"></i> Configuración
+      </a>
+    </aside>
+
+    <!-- Main View Container -->
+    <main class="view-container">
+
+      <!-- 1. DASHBOARD VIEW -->
+      <section id="view-dashboard" class="view-page active">
+        
+        <!-- Welcome Hero Banner -->
+        <div class="glass" style="padding: 1.8rem; margin-bottom: 1.6rem; background: linear-gradient(135deg, rgba(37, 99, 235, 0.18), rgba(124, 58, 237, 0.18)); border-color: rgba(37, 99, 235, 0.35);">
+          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1.2rem;">
+            <div>
+              <h1 class="page-title" style="margin-bottom: 6px;">¡Hola, <span class="gradient-text" id="userNameBanner">Estudiante</span>! 👋</h1>
+              <p style="margin: 0; color: var(--text-muted); font-size: 0.95rem;">Resumen de rendimiento, entregas y optimización académica con IA.</p>
+            </div>
+            <button class="btn btn-primary" onclick="switchTab('ai')">
+              <i class="fa-solid fa-wand-magic-sparkles"></i> Generar Plan IA
+            </button>
+          </div>
+        </div>
+
+        <!-- Metrics Grid (Clickable to switch tab) -->
+        <div class="grid-metrics">
+          <div class="metric-card glass" onclick="switchTab('tasks')">
+            <div class="metric-icon" style="background: rgba(37, 99, 235, 0.2); color: var(--primary);">
+              <i class="fa-solid fa-circle-check"></i>
+            </div>
+            <div>
+              <div class="metric-val" id="metricPendingTasks">0</div>
+              <div class="metric-label">Tareas Pendientes</div>
+            </div>
+          </div>
+
+          <div class="metric-card glass" onclick="switchTab('exams')">
+            <div class="metric-icon" style="background: rgba(124, 58, 237, 0.2); color: var(--secondary);">
+              <i class="fa-solid fa-clock-rotate-left"></i>
+            </div>
+            <div>
+              <div class="metric-val" id="metricUpcomingExams">0</div>
+              <div class="metric-label">Exámenes Próximos</div>
+            </div>
+          </div>
+
+          <div class="metric-card glass" onclick="switchTab('schedule')">
+            <div class="metric-icon" style="background: rgba(16, 185, 129, 0.2); color: var(--success);">
+              <i class="fa-solid fa-stopwatch"></i>
+            </div>
+            <div>
+              <div class="metric-val" id="metricStudyHours">0h</div>
+              <div class="metric-label">Horas Estimadas</div>
+            </div>
+          </div>
+
+          <div class="metric-card glass" onclick="switchTab('tasks')">
+            <div class="metric-icon" style="background: rgba(245, 158, 11, 0.2); color: var(--warning);">
+              <i class="fa-solid fa-chart-line"></i>
+            </div>
+            <div>
+              <div class="metric-val" id="metricProgressPercent">0%</div>
+              <div class="metric-label">Progreso Semanal</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Progress bar card -->
+        <div class="glass" style="padding: 1.4rem; margin-bottom: 1.6rem;">
+          <div style="display: flex; justify-content: space-between; margin-bottom: 10px; font-size: 0.92rem; font-weight: 700;">
+            <span>Completado de Tareas Semanales</span>
+            <span style="color: var(--primary);" id="progressRatioText">0 / 0</span>
+          </div>
+          <div class="progress-bar-bg">
+            <div class="progress-bar-fill" id="dashboardProgressBar" style="width: 0%;"></div>
+          </div>
+        </div>
+
+        <!-- AI Insights Alert Box -->
+        <div class="glass" style="padding: 1.5rem; margin-bottom: 1.6rem; border-color: rgba(245, 158, 11, 0.4);">
+          <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px;">
+            <div style="display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.1rem;">
+              <i class="fa-solid fa-brain" style="color: var(--secondary);"></i> Recomendaciones Inteligentes de la IA
+            </div>
+            <span class="tag-badge badge-media" id="aiStatusBadge">Carga Equilibrada</span>
+          </div>
+          <ul style="padding-left: 1.2rem; line-height: 1.7; font-size: 0.94rem; color: var(--text-main);" id="aiRecommendationsList">
+            <li>💡 Las horas de estudio se encuentran dentro de tu objetivo diario configurado.</li>
+          </ul>
+        </div>
+
+        <!-- 2 Column Recent Items Grid -->
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.6rem;">
+          
+          <!-- Recent Urgent Tasks -->
+          <div class="glass" style="padding: 1.4rem;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+              <h3 style="font-size: 1.1rem; font-weight: 800;">Tareas Prioritarias</h3>
+              <a onclick="switchTab('tasks')" style="color: var(--primary); text-decoration: none; font-size: 0.85rem; font-weight: 700; cursor: pointer;">Ver todas</a>
+            </div>
+            <div id="dashboardTasksList"></div>
+          </div>
+
+          <!-- Upcoming Exams -->
+          <div class="glass" style="padding: 1.4rem;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+              <h3 style="font-size: 1.1rem; font-weight: 800;">Próximos Exámenes</h3>
+              <a onclick="switchTab('exams')" style="color: var(--secondary); text-decoration: none; font-size: 0.85rem; font-weight: 700; cursor: pointer;">Ver todos</a>
+            </div>
+            <div id="dashboardExamsList"></div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- 2. TASKS VIEW -->
+      <section id="view-tasks" class="view-page">
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; margin-bottom: 1.4rem;">
+          <div>
+            <h1 class="page-title">Gestión de Tareas</h1>
+            <p class="page-subtitle">Organiza tus asignaciones, deberes y fechas límite</p>
+          </div>
+          <button class="btn btn-primary" onclick="openTaskModal()">
+            <i class="fa-solid fa-plus"></i> Nueva Tarea
+          </button>
+        </div>
+
+        <!-- Task Filters & Search -->
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; margin-bottom: 1.6rem;">
+          <div class="glass" style="padding: 6px; display: flex; gap: 6px; max-width: 420px; width: 100%;">
+            <button class="btn btn-secondary" style="flex: 1;" onclick="filterTasks('todas')" id="btnFilterTodas">Todas</button>
+            <button class="btn btn-secondary" style="flex: 1;" onclick="filterTasks('pendientes')" id="btnFilterPendientes">Pendientes</button>
+            <button class="btn btn-secondary" style="flex: 1;" onclick="filterTasks('completadas')" id="btnFilterCompletadas">Completadas</button>
+          </div>
+          
+          <input type="text" class="form-control" placeholder="🔍 Buscar tarea..." id="taskSearchInput" onkeyup="renderTasks()" style="max-width: 260px;">
+        </div>
+
+        <!-- Task List Container -->
+        <div id="tasksFullList"></div>
+      </section>
+
+      <!-- 3. EXAMS VIEW -->
+      <section id="view-exams" class="view-page">
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; margin-bottom: 1.4rem;">
+          <div>
+            <h1 class="page-title">Exámenes y Evaluaciones</h1>
+            <p class="page-subtitle">Monitorea fechas clave, ubicaciones y ponderación (%)</p>
+          </div>
+          <button class="btn btn-primary" onclick="openExamModal()">
+            <i class="fa-solid fa-plus"></i> Registrar Examen
+          </button>
+        </div>
+
+        <div id="examsFullList"></div>
+      </section>
+
+      <!-- 4. SUBJECTS VIEW -->
+      <section id="view-subjects" class="view-page">
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; margin-bottom: 1.4rem;">
+          <div>
+            <h1 class="page-title">Materias Registradas</h1>
+            <p class="page-subtitle">Cursos del periodo actual, profesores y código de materia</p>
+          </div>
+          <button class="btn btn-primary" onclick="openSubjectModal()">
+            <i class="fa-solid fa-plus"></i> Nueva Materia
+          </button>
+        </div>
+
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 1.4rem;" id="subjectsGrid"></div>
+      </section>
+
+      <!-- 5. SCHEDULE VIEW -->
+      <section id="view-schedule" class="view-page">
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; margin-bottom: 1.4rem;">
+          <div>
+            <h1 class="page-title">Horario Semanal de Estudio</h1>
+            <p class="page-subtitle">Planificación de clases presenciales, virtuales y bloques intensivos</p>
+          </div>
+          <button class="btn btn-primary" onclick="openScheduleModal()">
+            <i class="fa-solid fa-plus"></i> Agregar Bloque
+          </button>
+        </div>
+
+        <div class="glass" style="padding: 1.4rem; overflow-x: auto;">
+          <table style="width: 100%; border-collapse: collapse; text-align: left; font-size: 0.92rem;">
+            <thead>
+              <tr style="border-bottom: 1px solid var(--card-border); color: var(--text-muted);">
+                <th style="padding: 12px;">Día</th>
+                <th style="padding: 12px;">Horario</th>
+                <th style="padding: 12px;">Actividad</th>
+                <th style="padding: 12px;">Materia</th>
+                <th style="padding: 12px; text-align: right;">Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="scheduleTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 6. AI PLANNER VIEW -->
+      <section id="view-ai" class="view-page">
+        <h1 class="page-title">Planificador Inteligente con IA</h1>
+        <p class="page-subtitle">Algoritmo de balance de carga, descansos Pomodoro y recomendación de estudio</p>
+
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.6rem; margin-bottom: 1.6rem;">
+          
+          <!-- AI Generator Card -->
+          <div class="glass" style="padding: 1.8rem; text-align: center; background: linear-gradient(135deg, rgba(37, 99, 235, 0.16), rgba(124, 58, 237, 0.16)); border-color: rgba(124, 58, 237, 0.35);">
+            <i class="fa-solid fa-wand-magic-sparkles" style="font-size: 2.8rem; color: var(--secondary); margin-bottom: 1rem;"></i>
+            <h2 style="font-size: 1.35rem; font-weight: 800; margin-bottom: 8px;">Optimizar Plan Semanal</h2>
+            <p style="color: var(--text-muted); font-size: 0.92rem; margin-bottom: 1.4rem; line-height: 1.6;">
+              Calcula tus entregas pendientes y exámenes próximos para generar recomendaciones personalizadas.
+            </p>
+            <button class="btn btn-primary" onclick="generateAiPlan()" style="width: 100%; justify-content: center;">
+              <i class="fa-solid fa-bolt"></i> Ejecutar Algoritmo de IA
+            </button>
+          </div>
+
+          <!-- Pomodoro Interactive Timer Widget -->
+          <div class="glass" style="padding: 1.8rem; text-align: center;">
+            <h3 style="font-size: 1.15rem; font-weight: 800; margin-bottom: 6px;">
+              <i class="fa-solid fa-stopwatch" style="color: var(--primary);"></i> Temporizador Pomodoro
+            </h3>
+            <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1rem;">Estudio enfocado (25 min) + Descanso activo (5 min)</p>
+            
+            <div style="font-family: var(--font-display); font-size: 3.2rem; font-weight: 800; color: var(--primary); margin: 8px 0;" id="pomodoroTimerDisplay">
+              25:00
+            </div>
+            
+            <div style="display: flex; justify-content: center; gap: 10px; margin-top: 1rem;">
+              <button class="btn btn-primary" onclick="togglePomodoroTimer()" id="btnStartPomodoro">
+                <i class="fa-solid fa-play" id="iconPomodoroStart"></i> <span id="labelPomodoroStart">Iniciar</span>
+              </button>
+              <button class="btn btn-secondary" onclick="resetPomodoroTimer()">
+                <i class="fa-solid fa-rotate-left"></i> Reiniciar
+              </button>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- AI Diagnostic Results Container -->
+        <div id="aiResultContainer" style="display: none;">
+          <div class="glass" style="padding: 1.8rem; margin-bottom: 1.4rem;">
+            <h3 style="font-size: 1.2rem; font-weight: 800; margin-bottom: 1rem;" class="gradient-text">
+              <i class="fa-solid fa-microchip"></i> Diagnóstico de Optimización
+            </h3>
+            <div id="aiStatusBadges" style="margin-bottom: 1.2rem;"></div>
+            <ul style="padding-left: 1.2rem; line-height: 1.8; font-size: 0.95rem;" id="aiPlanDetailsList"></ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. NOTIFICATIONS VIEW -->
+      <section id="view-notifications" class="view-page">
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; margin-bottom: 1.4rem;">
+          <div>
+            <h1 class="page-title">Centro de Notificaciones</h1>
+            <p class="page-subtitle">Alertas de entregas urgentes, recordatorios de examen e IA</p>
+          </div>
+          <button class="btn btn-secondary" onclick="markAllNotificationsRead()">
+            <i class="fa-solid fa-check-double"></i> Marcar todas como leídas
+          </button>
+        </div>
+
+        <div id="notificationsList"></div>
+      </section>
+
+      <!-- 8. PROFILE / SETTINGS VIEW -->
+      <section id="view-profile" class="view-page">
+        <h1 class="page-title">Configuración y Preferencias</h1>
+        <p class="page-subtitle">Ajustes del sistema, respaldo de datos y API Backend</p>
+
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.6rem;">
+          
+          <!-- User Profile Settings -->
+          <div class="glass" style="padding: 1.8rem;">
+            <h3 style="font-size: 1.15rem; font-weight: 800; margin-bottom: 1.2rem;">
+              <i class="fa-solid fa-user-gear" style="color: var(--primary);"></i> Perfil de Usuario
+            </h3>
+
+            <div class="form-group">
+              <label class="form-label">Nombre del Estudiante</label>
+              <input type="text" class="form-control" id="profileNameInput" value="Estudiante StudyPlanner">
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Objetivo de Horas de Estudio Diarias</label>
+              <input type="number" class="form-control" id="profileHoursInput" value="3.5" step="0.5" min="1" max="12">
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Modo Visual de Interfaz</label>
+              <select class="form-control" id="profileThemeSelect" onchange="toggleTheme(this.value)">
+                <option value="dark">Modo Oscuro Neón (Recomendado)</option>
+                <option value="light">Modo Claro Limpio</option>
+              </select>
+            </div>
+
+            <button class="btn btn-primary" onclick="saveProfileSettings()" style="width: 100%; justify-content: center;">
+              <i class="fa-solid fa-floppy-disk"></i> Guardar Cambios
+            </button>
+          </div>
+
+          <!-- Data Backup & API Status Card -->
+          <div class="glass" style="padding: 1.8rem; border-color: rgba(37, 99, 235, 0.35);">
+            <h3 style="font-size: 1.15rem; font-weight: 800; margin-bottom: 1rem;">
+              <i class="fa-solid fa-database" style="color: var(--secondary);"></i> Respaldo & API Backend
+            </h3>
+            
+            <p style="font-size: 0.88rem; color: var(--text-muted); margin-bottom: 1.2rem;">
+              Estado del servidor C# API: <code style="background: rgba(0,0,0,0.3); padding: 3px 8px; border-radius: 6px;">http://localhost:5000/api</code>
+            </p>
+
+            <div style="display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 0.9rem; margin-bottom: 1.4rem;" id="apiStatusDisplay">
+              <span style="width: 10px; height: 10px; border-radius: 50%; background: var(--success); display: inline-block;"></span>
+              <span>Modo Standalone Local (Persistencia Activa)</span>
+            </div>
+
+            <div style="display: flex; flex-direction: column; gap: 10px;">
+              <div style="display: flex; gap: 10px;">
+                <button class="btn btn-secondary" style="flex: 1; justify-content: center;" onclick="exportDataJSON()">
+                  <i class="fa-solid fa-download"></i> Exportar JSON
+                </button>
+                <label class="btn btn-secondary" style="flex: 1; justify-content: center; cursor: pointer;">
+                  <i class="fa-solid fa-upload"></i> Importar JSON
+                  <input type="file" accept=".json" onchange="importDataJSON(event)" style="display: none;">
+                </label>
+              </div>
+
+              <button class="btn btn-secondary" onclick="checkBackendHealth()" style="justify-content: center;">
+                <i class="fa-solid fa-arrows-rotate"></i> Probar Conexión API C#
+              </button>
+
+              <button class="btn btn-danger" onclick="resetDemoData()" style="justify-content: center;">
+                <i class="fa-solid fa-rotate"></i> Restablecer Datos de Demostración
+              </button>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Mobile Bottom Tab Bar -->
+  <nav class="mobile-bottom-bar">
+    <a class="mobile-nav-item active" onclick="switchTab('dashboard')" data-tab="dashboard">
+      <i class="fa-solid fa-chart-pie"></i> Dashboard
+    </a>
+    <a class="mobile-nav-item" onclick="switchTab('tasks')" data-tab="tasks">
+      <i class="fa-solid fa-list-check"></i> Tareas
+    </a>
+    <a class="mobile-nav-item" onclick="switchTab('exams')" data-tab="exams">
+      <i class="fa-solid fa-file-pen"></i> Exámenes
+    </a>
+    <a class="mobile-nav-item" onclick="switchTab('schedule')" data-tab="schedule">
+      <i class="fa-solid fa-calendar-days"></i> Horario
+    </a>
+    <a class="mobile-nav-item" onclick="switchTab('ai')" data-tab="ai">
+      <i class="fa-solid fa-wand-magic-sparkles"></i> IA
+    </a>
+  </nav>
+
+  <!-- MODAL: TASK (CREATE & EDIT) -->
+  <div class="modal-overlay" id="taskModal">
+    <div class="modal-content glass">
+      <div class="modal-header">
+        <h3 class="modal-title" id="taskModalTitle">Nueva Tarea</h3>
+        <button class="close-modal" onclick="closeModal('taskModal')">&times;</button>
+      </div>
+      <form onsubmit="saveTask(event)">
+        <input type="hidden" id="taskIdInput">
+        <div class="form-group">
+          <label class="form-label">Título de la Tarea</label>
+          <input type="text" class="form-control" id="taskTitle" required placeholder="Ej: Proyecto API REST C#">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Descripción / Detalles</label>
+          <textarea class="form-control" id="taskDesc" rows="3" placeholder="Instrucciones o requerimientos de entrega..."></textarea>
+        </div>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+          <div class="form-group">
+            <label class="form-label">Prioridad</label>
+            <select class="form-control" id="taskPriority">
+              <option value="Alta">Alta</option>
+              <option value="Media" selected>Media</option>
+              <option value="Baja">Baja</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Horas Estimadas</label>
+            <input type="number" step="0.5" class="form-control" id="taskHours" value="2.0" min="0.5">
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Fecha y Hora de Entrega</label>
+          <input type="datetime-local" class="form-control" id="taskDueDate" required>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center;" id="taskSubmitBtn">Guardar Tarea</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: EXAM (CREATE & EDIT) -->
+  <div class="modal-overlay" id="examModal">
+    <div class="modal-content glass">
+      <div class="modal-header">
+        <h3 class="modal-title" id="examModalTitle">Registrar Examen</h3>
+        <button class="close-modal" onclick="closeModal('examModal')">&times;</button>
+      </div>
+      <form onsubmit="saveExam(event)">
+        <input type="hidden" id="examIdInput">
+        <div class="form-group">
+          <label class="form-label">Título del Examen</label>
+          <input type="text" class="form-control" id="examTitle" required placeholder="Ej: Parcial I: Bases de Datos">
+        </div>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+          <div class="form-group">
+            <label class="form-label">Ponderación (%)</label>
+            <input type="number" class="form-control" id="examWeight" value="30" required min="1" max="100">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Aula / Ubicación</label>
+            <input type="text" class="form-control" id="examLocation" placeholder="Ej: Aula 204 / Lab B">
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Fecha y Hora</label>
+          <input type="datetime-local" class="form-control" id="examDate" required>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center;" id="examSubmitBtn">Guardar Examen</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: SUBJECT (CREATE & EDIT) -->
+  <div class="modal-overlay" id="subjectModal">
+    <div class="modal-content glass">
+      <div class="modal-header">
+        <h3 class="modal-title" id="subjectModalTitle">Nueva Materia</h3>
+        <button class="close-modal" onclick="closeModal('subjectModal')">&times;</button>
+      </div>
+      <form onsubmit="saveSubject(event)">
+        <input type="hidden" id="subjectIdInput">
+        <div class="form-group">
+          <label class="form-label">Nombre de la Materia</label>
+          <input type="text" class="form-control" id="subName" required placeholder="Ej: Programación C# .NET">
+        </div>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+          <div class="form-group">
+            <label class="form-label">Código de Curso</label>
+            <input type="text" class="form-control" id="subCode" placeholder="Ej: PROG-202">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Créditos</label>
+            <input type="number" class="form-control" id="subCredits" value="4" min="1">
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Profesor / Docente</label>
+          <input type="text" class="form-control" id="subTeacher" placeholder="Ej: Ing. Rodríguez">
+        </div>
+        <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center;" id="subjectSubmitBtn">Guardar Materia</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: SCHEDULE (CREATE & EDIT) -->
+  <div class="modal-overlay" id="scheduleModal">
+    <div class="modal-content glass">
+      <div class="modal-header">
+        <h3 class="modal-title" id="scheduleModalTitle">Bloque de Horario</h3>
+        <button class="close-modal" onclick="closeModal('scheduleModal')">&times;</button>
+      </div>
+      <form onsubmit="saveScheduleBlock(event)">
+        <input type="hidden" id="scheduleIdInput">
+        <div class="form-group">
+          <label class="form-label">Día de la Semana</label>
+          <select class="form-control" id="schDay">
+            <option value="Lunes">Lunes</option>
+            <option value="Martes">Martes</option>
+            <option value="Miércoles">Miércoles</option>
+            <option value="Jueves">Jueves</option>
+            <option value="Viernes">Viernes</option>
+            <option value="Sábado">Sábado</option>
+            <option value="Domingo">Domingo</option>
+          </select>
+        </div>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+          <div class="form-group">
+            <label class="form-label">Hora Inicio</label>
+            <input type="time" class="form-control" id="schStart" value="09:00" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Hora Fin</label>
+            <input type="time" class="form-control" id="schEnd" value="11:00" required>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Tipo de Actividad</label>
+          <select class="form-control" id="schType">
+            <option value="Clase">Clase Presencial / Virtual</option>
+            <option value="Estudio">Estudio Intensivo</option>
+            <option value="Repaso">Repaso de Examen</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Materia / Actividad</label>
+          <input type="text" class="form-control" id="schSubject" placeholder="Ej: Programación C# / Proyecto">
+        </div>
+        <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center;" id="scheduleSubmitBtn">Guardar Bloque</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- JAVASCRIPT CORE ENGINE -->
+  <script>
+    // Initial State Store
+    const DEFAULT_DATA = {
+      tasks: [
+        { id: 1, title: 'Proyecto API REST C# .NET', description: 'Implementación de Controllers, Entity Framework y SQLite', priority: 'Alta', estimatedHours: 3.5, dueDate: '2026-08-15T23:59', isCompleted: false },
+        { id: 2, title: 'Taller Lógica Proposicional', description: 'Resolución de ejercicios Capítulo 4', priority: 'Media', estimatedHours: 2.0, dueDate: '2026-08-16T18:00', isCompleted: false },
+        { id: 3, title: 'Lectura Cap. 2 Algoritmos', description: 'Análisis de Complejidad Asintótica O(n)', priority: 'Baja', estimatedHours: 1.5, dueDate: '2026-08-12T12:00', isCompleted: true }
+      ],
+      exams: [
+        { id: 1, title: 'Parcial I: Bases de Datos', weightPercentage: 30, location: 'Aula 204', examDate: '2026-08-18T10:00' },
+        { id: 2, title: 'Examen Final C# .NET', weightPercentage: 40, location: 'Lab de Cómputo B', examDate: '2026-08-25T14:30' }
+      ],
+      subjects: [
+        { id: 1, name: 'Bases de Datos', code: 'BD-301', teacher: 'Dra. Martínez', creditHours: 3 },
+        { id: 2, name: 'Programación C#', code: 'PROG-202', teacher: 'Ing. Rodríguez', creditHours: 5 },
+        { id: 3, name: 'Matemáticas Discretas', code: 'MAT-101', teacher: 'Dr. García', creditHours: 4 }
+      ],
+      schedules: [
+        { id: 1, dayOfWeek: 'Lunes', startTime: '09:00', endTime: '11:00', activityType: 'Clase', subjectName: 'Bases de Datos' },
+        { id: 2, dayOfWeek: 'Lunes', startTime: '15:00', endTime: '17:00', activityType: 'Estudio', subjectName: 'Programación C#' },
+        { id: 3, dayOfWeek: 'Martes', startTime: '10:00', endTime: '12:00', activityType: 'Repaso', subjectName: 'Matemáticas Discretas' }
+      ],
+      notifications: [
+        { id: 1, title: '🤖 Alerta de IA', message: 'Detectadas 7.0h estimadas esta semana. Tu ritmo de avance es óptimo.', isRead: false, date: 'Hace 10 min' },
+        { id: 2, title: '📅 Próximo Examen', message: 'Examen Parcial de Bases de Datos programado en 6 días.', isRead: false, date: 'Ayer' }
+      ],
+      profile: {
+        name: 'Estudiante StudyPlanner',
+        dailyHours: 3.5,
+        theme: 'dark'
+      }
+    };
+
+    let appState = JSON.parse(localStorage.getItem('studyplanner_state')) || DEFAULT_DATA;
+    let currentTaskFilter = 'todas';
+
+    // Pomodoro Timer State
+    let pomodoroSeconds = 25 * 60;
+    let pomodoroTimerId = null;
+    let isPomodoroRunning = false;
+
+    function saveState() {
+      localStorage.setItem('studyplanner_state', JSON.stringify(appState));
+      renderAll();
+    }
+
+    function showToast(message) {
+      const container = document.getElementById('toastContainer');
+      const toast = document.createElement('div');
+      toast.className = 'toast-message';
+      toast.innerHTML = `<i class="fa-solid fa-circle-check" style="color: var(--success);"></i> ${message}`;
+      container.appendChild(toast);
+      setTimeout(() => toast.remove(), 3000);
+    }
+
+    function switchTab(tabId) {
+      document.querySelectorAll('.view-page').forEach(el => el.classList.remove('active'));
+      document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
+      document.querySelectorAll('.mobile-nav-item').forEach(el => el.classList.remove('active'));
+
+      const targetView = document.getElementById(`view-${tabId}`);
+      if (targetView) targetView.classList.add('active');
+
+      document.querySelectorAll(`[data-tab="${tabId}"]`).forEach(el => el.classList.add('active'));
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleTheme(themeName) {
+      const theme = themeName || (document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+      document.documentElement.setAttribute('data-theme', theme);
+      document.getElementById('themeIcon').className = theme === 'dark' ? 'fa-solid fa-moon' : 'fa-solid fa-sun';
+      appState.profile.theme = theme;
+      localStorage.setItem('studyplanner_state', JSON.stringify(appState));
+    }
+
+    // Comprehensive Render Core
+    function renderAll() {
+      renderDashboard();
+      renderTasks();
+      renderExams();
+      renderSubjects();
+      renderSchedule();
+      renderNotifications();
+      renderProfile();
+    }
+
+    function renderDashboard() {
+      const pending = appState.tasks.filter(t => !t.isCompleted);
+      const completed = appState.tasks.filter(t => t.isCompleted);
+      const total = appState.tasks.length;
+      const percent = total > 0 ? Math.round((completed.length / total) * 100) : 0;
+      const studyHours = appState.tasks.reduce((acc, t) => acc + parseFloat(t.estimatedHours || 0), 0);
+
+      document.getElementById('userNameBanner').innerText = appState.profile.name || 'Estudiante';
+      document.getElementById('metricPendingTasks').innerText = pending.length;
+      document.getElementById('metricUpcomingExams').innerText = appState.exams.length;
+      document.getElementById('metricStudyHours').innerText = `${studyHours}h`;
+      document.getElementById('metricProgressPercent').innerText = `${percent}%`;
+      document.getElementById('progressRatioText').innerText = `${completed.length} / ${total}`;
+      document.getElementById('dashboardProgressBar').style.width = `${percent}%`;
+
+      // Quick Tasks List
+      const dashTasks = document.getElementById('dashboardTasksList');
+      if (pending.length === 0) {
+        dashTasks.innerHTML = `<p style="color: var(--text-muted); font-size: 0.9rem;">¡Excelente! No tienes tareas pendientes.</p>`;
+      } else {
+        dashTasks.innerHTML = pending.slice(0, 4).map(t => `
+          <div style="display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--card-border);">
+            <div>
+              <div style="font-weight: 700; font-size: 0.95rem;">${t.title}</div>
+              <div style="font-size: 0.78rem; color: var(--text-muted);">📅 Vence: ${t.dueDate.replace('T', ' ')}</div>
+            </div>
+            <span class="tag-badge badge-${t.priority.toLowerCase()}">${t.priority}</span>
+          </div>
+        `).join('');
+      }
+
+      // Quick Exams List
+      const dashExams = document.getElementById('dashboardExamsList');
+      if (appState.exams.length === 0) {
+        dashExams.innerHTML = `<p style="color: var(--text-muted); font-size: 0.9rem;">No hay exámenes programados.</p>`;
+      } else {
+        dashExams.innerHTML = appState.exams.slice(0, 3).map(e => `
+          <div style="padding: 10px 0; border-bottom: 1px solid var(--card-border);">
+            <div style="font-weight: 700; font-size: 0.95rem;">${e.title}</div>
+            <div style="display: flex; justify-content: space-between; font-size: 0.78rem; color: var(--text-muted); margin-top: 4px;">
+              <span>📅 ${e.examDate.replace('T', ' ')}</span>
+              <span>⚖️ ${e.weightPercentage}% ponderación</span>
+            </div>
+          </div>
+        `).join('');
+      }
+    }
+
+    /* --- TASKS MODULE --- */
+    function renderTasks() {
+      const container = document.getElementById('tasksFullList');
+      const searchQuery = (document.getElementById('taskSearchInput')?.value || '').toLowerCase();
+
+      const filtered = appState.tasks.filter(t => {
+        const matchesFilter = currentTaskFilter === 'pendientes' ? !t.isCompleted : currentTaskFilter === 'completadas' ? t.isCompleted : true;
+        const matchesSearch = t.title.toLowerCase().includes(searchQuery) || (t.description || '').toLowerCase().includes(searchQuery);
+        return matchesFilter && matchesSearch;
+      });
+
+      if (filtered.length === 0) {
+        container.innerHTML = `<div class="glass" style="padding: 2rem; text-align: center; color: var(--text-muted);">No se encontraron tareas en esta categoría.</div>`;
+        return;
+      }
+
+      container.innerHTML = filtered.map(t => `
+        <div class="glass card-item" style="${t.isCompleted ? 'opacity: 0.6;' : ''}">
+          <div style="display: flex; align-items: flex-start; gap: 14px;">
+            <input type="checkbox" ${t.isCompleted ? 'checked' : ''} onchange="toggleTask(${t.id})" style="width: 22px; height: 22px; accent-color: var(--primary); cursor: pointer; margin-top: 3px;">
+            <div>
+              <div style="font-weight: 800; font-size: 1.1rem; ${t.isCompleted ? 'text-decoration: line-through;' : ''}">${t.title}</div>
+              ${t.description ? `<p style="font-size: 0.88rem; color: var(--text-muted); margin: 4px 0 8px 0;">${t.description}</p>` : ''}
+              <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap; font-size: 0.8rem; margin-top: 6px;">
+                <span class="tag-badge badge-${t.priority.toLowerCase()}">${t.priority}</span>
+                <span style="color: var(--text-muted);">📅 Vence: ${t.dueDate.replace('T', ' ')}</span>
+                <span style="color: var(--text-muted);">⏱️ ${t.estimatedHours}h estimadas</span>
+              </div>
+            </div>
+          </div>
+
+          <div style="display: flex; gap: 6px;">
+            <button class="btn btn-secondary btn-sm" onclick="openTaskModal(${t.id})"><i class="fa-solid fa-pen"></i></button>
+            <button class="btn btn-danger btn-sm" onclick="deleteTask(${t.id})"><i class="fa-solid fa-trash"></i></button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function filterTasks(type) {
+      currentTaskFilter = type;
+      document.querySelectorAll('#btnFilterTodas, #btnFilterPendientes, #btnFilterCompletadas').forEach(b => b.style.opacity = '0.7');
+      const activeBtn = document.getElementById(`btnFilter${type.charAt(0).toUpperCase() + type.slice(1)}`);
+      if (activeBtn) activeBtn.style.opacity = '1';
+      renderTasks();
+    }
+
+    function toggleTask(id) {
+      const task = appState.tasks.find(t => t.id === id);
+      if (task) {
+        task.isCompleted = !task.isCompleted;
+        showToast(task.isCompleted ? 'Tarea marcada como completada' : 'Tarea desmarcada');
+        saveState();
+      }
+    }
+
+    function openTaskModal(taskId = null) {
+      const modal = document.getElementById('taskModal');
+      const titleEl = document.getElementById('taskModalTitle');
+      const submitEl = document.getElementById('taskSubmitBtn');
+
+      if (taskId) {
+        const t = appState.tasks.find(x => x.id === taskId);
+        if (t) {
+          document.getElementById('taskIdInput').value = t.id;
+          document.getElementById('taskTitle').value = t.title;
+          document.getElementById('taskDesc').value = t.description || '';
+          document.getElementById('taskPriority').value = t.priority;
+          document.getElementById('taskHours').value = t.estimatedHours;
+          document.getElementById('taskDueDate').value = t.dueDate;
+          titleEl.innerText = 'Editar Tarea';
+          submitEl.innerText = 'Guardar Cambios';
+        }
+      } else {
+        document.getElementById('taskIdInput').value = '';
+        document.getElementById('taskTitle').value = '';
+        document.getElementById('taskDesc').value = '';
+        document.getElementById('taskPriority').value = 'Media';
+        document.getElementById('taskHours').value = '2.0';
+        document.getElementById('taskDueDate').value = new Date(Date.now() + 86400000).toISOString().substring(0, 16);
+        titleEl.innerText = 'Nueva Tarea';
+        submitEl.innerText = 'Crear Tarea';
+      }
+      modal.classList.add('active');
+    }
+
+    function saveTask(e) {
+      e.preventDefault();
+      const id = document.getElementById('taskIdInput').value;
+      const title = document.getElementById('taskTitle').value;
+      const description = document.getElementById('taskDesc').value;
+      const priority = document.getElementById('taskPriority').value;
+      const estimatedHours = parseFloat(document.getElementById('taskHours').value || 2);
+      const dueDate = document.getElementById('taskDueDate').value;
+
+      if (id) {
+        const existing = appState.tasks.find(t => t.id === parseInt(id));
+        if (existing) {
+          existing.title = title;
+          existing.description = description;
+          existing.priority = priority;
+          existing.estimatedHours = estimatedHours;
+          existing.dueDate = dueDate;
+        }
+        showToast('Tarea actualizada');
+      } else {
+        appState.tasks.unshift({
+          id: Date.now(),
+          title, description, priority, estimatedHours, dueDate, isCompleted: false
+        });
+        showToast('Nueva tarea agregada');
+      }
+      closeModal('taskModal');
+      saveState();
+    }
+
+    function deleteTask(id) {
+      if (confirm('¿Seguro que deseas eliminar esta tarea?')) {
+        appState.tasks = appState.tasks.filter(t => t.id !== id);
+        showToast('Tarea eliminada');
+        saveState();
+      }
+    }
+
+    /* --- EXAMS MODULE --- */
+    function renderExams() {
+      const container = document.getElementById('examsFullList');
+      if (appState.exams.length === 0) {
+        container.innerHTML = `<div class="glass" style="padding: 2rem; text-align: center; color: var(--text-muted);">No hay exámenes programados.</div>`;
+        return;
+      }
+
+      container.innerHTML = appState.exams.map(e => `
+        <div class="glass card-item">
+          <div>
+            <div style="font-weight: 800; font-size: 1.15rem; color: var(--primary);">${e.title}</div>
+            <div style="display: flex; gap: 16px; flex-wrap: wrap; font-size: 0.86rem; color: var(--text-muted); margin-top: 6px;">
+              <span>📅 Fecha: ${e.examDate.replace('T', ' ')}</span>
+              <span>📍 Aula: ${e.location || 'Por definir'}</span>
+              <span>⚖️ Ponderación: <strong>${e.weightPercentage}%</strong></span>
+            </div>
+          </div>
+          <div style="display: flex; gap: 6px;">
+            <button class="btn btn-secondary btn-sm" onclick="openExamModal(${e.id})"><i class="fa-solid fa-pen"></i></button>
+            <button class="btn btn-danger btn-sm" onclick="deleteExam(${e.id})"><i class="fa-solid fa-trash"></i></button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function openExamModal(examId = null) {
+      const modal = document.getElementById('examModal');
+      const titleEl = document.getElementById('examModalTitle');
+      const submitEl = document.getElementById('examSubmitBtn');
+
+      if (examId) {
+        const ex = appState.exams.find(x => x.id === examId);
+        if (ex) {
+          document.getElementById('examIdInput').value = ex.id;
+          document.getElementById('examTitle').value = ex.title;
+          document.getElementById('examWeight').value = ex.weightPercentage;
+          document.getElementById('examLocation').value = ex.location || '';
+          document.getElementById('examDate').value = ex.examDate;
+          titleEl.innerText = 'Editar Examen';
+          submitEl.innerText = 'Guardar Cambios';
+        }
+      } else {
+        document.getElementById('examIdInput').value = '';
+        document.getElementById('examTitle').value = '';
+        document.getElementById('examWeight').value = '30';
+        document.getElementById('examLocation').value = 'Aula 204';
+        document.getElementById('examDate').value = new Date(Date.now() + 604800000).toISOString().substring(0, 16);
+        titleEl.innerText = 'Registrar Examen';
+        submitEl.innerText = 'Guardar Examen';
+      }
+      modal.classList.add('active');
+    }
+
+    function saveExam(e) {
+      e.preventDefault();
+      const id = document.getElementById('examIdInput').value;
+      const title = document.getElementById('examTitle').value;
+      const weightPercentage = parseInt(document.getElementById('examWeight').value || 30);
+      const location = document.getElementById('examLocation').value;
+      const examDate = document.getElementById('examDate').value;
+
+      if (id) {
+        const ex = appState.exams.find(x => x.id === parseInt(id));
+        if (ex) {
+          ex.title = title;
+          ex.weightPercentage = weightPercentage;
+          ex.location = location;
+          ex.examDate = examDate;
+        }
+        showToast('Examen actualizado');
+      } else {
+        appState.exams.unshift({ id: Date.now(), title, weightPercentage, location, examDate });
+        showToast('Nuevo examen registrado');
+      }
+      closeModal('examModal');
+      saveState();
+    }
+
+    function deleteExam(id) {
+      if (confirm('¿Deseas eliminar este examen?')) {
+        appState.exams = appState.exams.filter(e => e.id !== id);
+        showToast('Examen eliminado');
+        saveState();
+      }
+    }
+
+    /* --- SUBJECTS MODULE --- */
+    function renderSubjects() {
+      const grid = document.getElementById('subjectsGrid');
+      if (appState.subjects.length === 0) {
+        grid.innerHTML = `<div class="glass" style="padding: 2rem; text-align: center; grid-column: 1/-1; color: var(--text-muted);">No hay materias registradas.</div>`;
+        return;
+      }
+
+      grid.innerHTML = appState.subjects.map(s => `
+        <div class="glass" style="padding: 1.4rem;">
+          <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 8px;">
+            <span class="tag-badge badge-alta">${s.code}</span>
+            <div style="display: flex; gap: 4px;">
+              <button class="btn btn-secondary btn-sm" onclick="openSubjectModal(${s.id})"><i class="fa-solid fa-pen"></i></button>
+              <button class="btn btn-danger btn-sm" onclick="deleteSubject(${s.id})"><i class="fa-solid fa-trash"></i></button>
+            </div>
+          </div>
+          <h3 style="font-size: 1.2rem; font-weight: 800; margin-bottom: 6px;">${s.name}</h3>
+          <p style="font-size: 0.88rem; color: var(--text-muted); margin-bottom: 12px;">Docente: ${s.teacher}</p>
+          <div style="font-size: 0.82rem; font-weight: 700; color: var(--accent);">
+            <i class="fa-solid fa-award"></i> ${s.creditHours} Horas Crédito
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function openSubjectModal(subjectId = null) {
+      const modal = document.getElementById('subjectModal');
+      const titleEl = document.getElementById('subjectModalTitle');
+      const submitEl = document.getElementById('subjectSubmitBtn');
+
+      if (subjectId) {
+        const s = appState.subjects.find(x => x.id === subjectId);
+        if (s) {
+          document.getElementById('subjectIdInput').value = s.id;
+          document.getElementById('subName').value = s.name;
+          document.getElementById('subCode').value = s.code;
+          document.getElementById('subCredits').value = s.creditHours;
+          document.getElementById('subTeacher').value = s.teacher;
+          titleEl.innerText = 'Editar Materia';
+          submitEl.innerText = 'Guardar Cambios';
+        }
+      } else {
+        document.getElementById('subjectIdInput').value = '';
+        document.getElementById('subName').value = '';
+        document.getElementById('subCode').value = 'SUB-101';
+        document.getElementById('subCredits').value = '4';
+        document.getElementById('subTeacher').value = '';
+        titleEl.innerText = 'Nueva Materia';
+        submitEl.innerText = 'Guardar Materia';
+      }
+      modal.classList.add('active');
+    }
+
+    function saveSubject(e) {
+      e.preventDefault();
+      const id = document.getElementById('subjectIdInput').value;
+      const name = document.getElementById('subName').value;
+      const code = document.getElementById('subCode').value || 'SUB-101';
+      const creditHours = parseInt(document.getElementById('subCredits').value || 3);
+      const teacher = document.getElementById('subTeacher').value || 'Profesor Asignado';
+
+      if (id) {
+        const s = appState.subjects.find(x => x.id === parseInt(id));
+        if (s) {
+          s.name = name;
+          s.code = code;
+          s.creditHours = creditHours;
+          s.teacher = teacher;
+        }
+        showToast('Materia actualizada');
+      } else {
+        appState.subjects.unshift({ id: Date.now(), name, code, creditHours, teacher });
+        showToast('Materia agregada');
+      }
+      closeModal('subjectModal');
+      saveState();
+    }
+
+    function deleteSubject(id) {
+      if (confirm('¿Deseas eliminar esta materia?')) {
+        appState.subjects = appState.subjects.filter(s => s.id !== id);
+        showToast('Materia eliminada');
+        saveState();
+      }
+    }
+
+    /* --- SCHEDULE MODULE --- */
+    function renderSchedule() {
+      const body = document.getElementById('scheduleTableBody');
+      if (appState.schedules.length === 0) {
+        body.innerHTML = `<tr><td colspan="5" style="padding: 1.8rem; text-align: center; color: var(--text-muted);">No hay bloques de horario registrados.</td></tr>`;
+        return;
+      }
+
+      body.innerHTML = appState.schedules.map(s => `
+        <tr style="border-bottom: 1px solid var(--card-border);">
+          <td style="padding: 14px; font-weight: 800;">${s.dayOfWeek}</td>
+          <td style="padding: 14px; color: var(--text-muted);">${s.startTime} - ${s.endTime}</td>
+          <td style="padding: 14px;"><span class="tag-badge badge-media">${s.activityType}</span></td>
+          <td style="padding: 14px; font-weight: 700;">${s.subjectName || 'General'}</td>
+          <td style="padding: 14px; text-align: right;">
+            <button class="btn btn-secondary btn-sm" onclick="openScheduleModal(${s.id})"><i class="fa-solid fa-pen"></i></button>
+            <button class="btn btn-danger btn-sm" onclick="deleteSchedule(${s.id})"><i class="fa-solid fa-trash"></i></button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function openScheduleModal(schId = null) {
+      const modal = document.getElementById('scheduleModal');
+      const titleEl = document.getElementById('scheduleModalTitle');
+      const submitEl = document.getElementById('scheduleSubmitBtn');
+
+      if (schId) {
+        const sch = appState.schedules.find(x => x.id === schId);
+        if (sch) {
+          document.getElementById('scheduleIdInput').value = sch.id;
+          document.getElementById('schDay').value = sch.dayOfWeek;
+          document.getElementById('schStart').value = sch.startTime;
+          document.getElementById('schEnd').value = sch.endTime;
+          document.getElementById('schType').value = sch.activityType;
+          document.getElementById('schSubject').value = sch.subjectName || '';
+          titleEl.innerText = 'Editar Bloque de Horario';
+          submitEl.innerText = 'Guardar Cambios';
+        }
+      } else {
+        document.getElementById('scheduleIdInput').value = '';
+        document.getElementById('schDay').value = 'Lunes';
+        document.getElementById('schStart').value = '09:00';
+        document.getElementById('schEnd').value = '11:00';
+        document.getElementById('schType').value = 'Clase';
+        document.getElementById('schSubject').value = '';
+        titleEl.innerText = 'Bloque de Horario';
+        submitEl.innerText = 'Guardar Bloque';
+      }
+      modal.classList.add('active');
+    }
+
+    function saveScheduleBlock(e) {
+      e.preventDefault();
+      const id = document.getElementById('scheduleIdInput').value;
+      const dayOfWeek = document.getElementById('schDay').value;
+      const startTime = document.getElementById('schStart').value;
+      const endTime = document.getElementById('schEnd').value;
+      const activityType = document.getElementById('schType').value;
+      const subjectName = document.getElementById('schSubject').value || 'Estudio General';
+
+      if (id) {
+        const sch = appState.schedules.find(x => x.id === parseInt(id));
+        if (sch) {
+          sch.dayOfWeek = dayOfWeek;
+          sch.startTime = startTime;
+          sch.endTime = endTime;
+          sch.activityType = activityType;
+          sch.subjectName = subjectName;
+        }
+        showToast('Bloque de horario actualizado');
+      } else {
+        appState.schedules.push({ id: Date.now(), dayOfWeek, startTime, endTime, activityType, subjectName });
+        showToast('Bloque de horario creado');
+      }
+      closeModal('scheduleModal');
+      saveState();
+    }
+
+    function deleteSchedule(id) {
+      if (confirm('¿Deseas eliminar este bloque de horario?')) {
+        appState.schedules = appState.schedules.filter(s => s.id !== id);
+        showToast('Bloque eliminado');
+        saveState();
+      }
+    }
+
+    /* --- POMODORO TIMER MODULE --- */
+    function togglePomodoroTimer() {
+      const btnIcon = document.getElementById('iconPomodoroStart');
+      const btnLabel = document.getElementById('labelPomodoroStart');
+
+      if (isPomodoroRunning) {
+        clearInterval(pomodoroTimerId);
+        isPomodoroRunning = false;
+        btnIcon.className = 'fa-solid fa-play';
+        btnLabel.innerText = 'Iniciar';
+        showToast('Temporizador pausado');
+      } else {
+        isPomodoroRunning = true;
+        btnIcon.className = 'fa-solid fa-pause';
+        btnLabel.innerText = 'Pausar';
+        pomodoroTimerId = setInterval(() => {
+          if (pomodoroSeconds > 0) {
+            pomodoroSeconds--;
+            updatePomodoroDisplay();
+          } else {
+            clearInterval(pomodoroTimerId);
+            isPomodoroRunning = false;
+            btnIcon.className = 'fa-solid fa-play';
+            btnLabel.innerText = 'Iniciar';
+            showToast('⏰ ¡Tiempo Pomodoro completado! Toma un descanso activo.');
+            pomodoroSeconds = 25 * 60;
+            updatePomodoroDisplay();
+          }
+        }, 1000);
+      }
+    }
+
+    function resetPomodoroTimer() {
+      clearInterval(pomodoroTimerId);
+      isPomodoroRunning = false;
+      pomodoroSeconds = 25 * 60;
+      document.getElementById('iconPomodoroStart').className = 'fa-solid fa-play';
+      document.getElementById('labelPomodoroStart').innerText = 'Iniciar';
+      updatePomodoroDisplay();
+    }
+
+    function updatePomodoroDisplay() {
+      const mins = Math.floor(pomodoroSeconds / 60);
+      const secs = pomodoroSeconds % 60;
+      document.getElementById('pomodoroTimerDisplay').innerText = `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+    }
+
+    /* --- AI PLANNER ALGORITHM --- */
+    function generateAiPlan() {
+      const container = document.getElementById('aiResultContainer');
+      const badges = document.getElementById('aiStatusBadges');
+      const list = document.getElementById('aiPlanDetailsList');
+
+      const totalHours = appState.tasks.reduce((sum, t) => sum + parseFloat(t.estimatedHours || 0), 0);
+      const pendingCount = appState.tasks.filter(t => !t.isCompleted).length;
+      const isOverload = totalHours > (appState.profile.dailyHours * 5);
+
+      container.style.display = 'block';
+
+      if (isOverload) {
+        badges.innerHTML = `<span class="tag-badge badge-alta"><i class="fa-solid fa-triangle-exclamation"></i> Sobrecarga Detectada (${totalHours}h)</span> <span class="tag-badge badge-media">Bloques Pomodoro Asignados</span>`;
+        list.innerHTML = `
+          <li>⚠️ <strong>Alerta de Carga:</strong> Tienes ${totalHours} horas estimadas esta semana vs ${appState.profile.dailyHours * 5} hrs proyectadas según tu perfil.</li>
+          <li>🎯 <strong>Priorización Sugerida:</strong> Enfócate exclusivamente en las ${pendingCount} tareas pendientes de prioridad ALTA durante la mañana.</li>
+          <li>☕ <strong>Estrategia de Descanso:</strong> Aplica intervalos de 45 min de concentración con 10 min de descanso activo para mitigar el agotamiento.</li>
+        `;
+      } else {
+        badges.innerHTML = `<span class="tag-badge badge-baja"><i class="fa-solid fa-circle-check"></i> Carga Equilibrada (${totalHours}h)</span> <span class="tag-badge badge-media">Rutina Fluida</span>`;
+        list.innerHTML = `
+          <li>✅ <strong>Ritmo de Estudio Estable:</strong> Carga de ${totalHours} horas alineada perfectamente con tu objetivo diario.</li>
+          <li>📖 <strong>Repaso Gradual:</strong> Distribuye 30 minutos de lectura nocturna para los ${appState.exams.length} exámenes programados.</li>
+          <li>💡 <strong>Recomendación:</strong> Utiliza el temporizador Pomodoro de 25 min para mantener máxima retención.</li>
+        `;
+      }
+
+      showToast('Plan de Inteligencia Artificial generado');
+    }
+
+    /* --- NOTIFICATIONS MODULE --- */
+    function renderNotifications() {
+      const list = document.getElementById('notificationsList');
+      const badge = document.getElementById('notifBadgeCount');
+      const unreadCount = appState.notifications.filter(n => !n.isRead).length;
+
+      badge.innerText = unreadCount;
+      badge.style.display = unreadCount > 0 ? 'flex' : 'none';
+
+      if (appState.notifications.length === 0) {
+        list.innerHTML = `<div class="glass" style="padding: 2rem; text-align: center; color: var(--text-muted);">Sin notificaciones.</div>`;
+        return;
+      }
+
+      list.innerHTML = appState.notifications.map(n => `
+        <div class="glass card-item" style="${n.isRead ? 'opacity: 0.6;' : 'border-left: 4px solid var(--primary);'}">
+          <div>
+            <div style="font-weight: 800; font-size: 1.05rem;">${n.title}</div>
+            <p style="font-size: 0.88rem; color: var(--text-muted); margin: 4px 0 6px 0;">${n.message}</p>
+            <span style="font-size: 0.76rem; opacity: 0.7;">📅 ${n.date}</span>
+          </div>
+          <button class="btn btn-secondary btn-sm" onclick="deleteNotification(${n.id})"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+      `).join('');
+    }
+
+    function markAllNotificationsRead() {
+      appState.notifications.forEach(n => n.isRead = true);
+      showToast('Todas las notificaciones leídas');
+      saveState();
+    }
+
+    function deleteNotification(id) {
+      appState.notifications = appState.notifications.filter(n => n.id !== id);
+      saveState();
+    }
+
+    /* --- PROFILE & DATA BACKUP --- */
+    function renderProfile() {
+      document.getElementById('profileNameInput').value = appState.profile.name || 'Estudiante StudyPlanner';
+      document.getElementById('profileHoursInput').value = appState.profile.dailyHours || 3.5;
+      document.getElementById('profileThemeSelect').value = appState.profile.theme || 'dark';
+    }
+
+    function saveProfileSettings() {
+      appState.profile.name = document.getElementById('profileNameInput').value;
+      appState.profile.dailyHours = parseFloat(document.getElementById('profileHoursInput').value || 3.5);
+      saveState();
+      showToast('Configuración de usuario actualizada');
+    }
+
+    function checkBackendHealth() {
+      fetch('http://localhost:5000/api/tasks')
+        .then(res => {
+          if (res.ok) {
+            document.getElementById('apiStatusDisplay').innerHTML = `<span style="width: 10px; height: 10px; border-radius: 50%; background: var(--success); display: inline-block;"></span> <span style="color: var(--success);">API Backend C# .NET En Línea (http://localhost:5000/api)</span>`;
+            showToast('Conexión con Backend C# exitosa');
+          } else { throw new Error(); }
+        })
+        .catch(() => {
+          document.getElementById('apiStatusDisplay').innerHTML = `<span style="width: 10px; height: 10px; border-radius: 50%; background: var(--warning); display: inline-block;"></span> <span>Modo Standalone Local (Servidor C# offline)</span>`;
+          showToast('Servidor API C# offline. Operando localmente.');
+        });
+    }
+
+    function exportDataJSON() {
+      const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(appState, null, 2));
+      const downloadAnchor = document.createElement('a');
+      downloadAnchor.setAttribute("href", dataStr);
+      downloadAnchor.setAttribute("download", "studyplanner_backup.json");
+      document.body.appendChild(downloadAnchor);
+      downloadAnchor.click();
+      downloadAnchor.remove();
+      showToast('Copia de respaldo exportada');
+    }
+
+    function importDataJSON(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        try {
+          const imported = JSON.parse(e.target.result);
+          if (imported.tasks && imported.exams) {
+            appState = imported;
+            saveState();
+            showToast('Datos importados con éxito');
+          } else {
+            alert('Formato de JSON no válido.');
+          }
+        } catch {
+          alert('Error al leer el archivo JSON.');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function resetDemoData() {
+      if (confirm('¿Seguro que deseas restablecer los datos de demostración?')) {
+        appState = JSON.parse(JSON.stringify(DEFAULT_DATA));
+        saveState();
+        showToast('Datos de demostración restablecidos');
+      }
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('active');
+    }
+
+    // Attach Event Listeners
+    document.getElementById('themeToggleBtn').addEventListener('click', () => toggleTheme());
+
+    // Initial Startup
+    document.addEventListener('DOMContentLoaded', () => {
+      if (appState.profile.theme) {
+        document.documentElement.setAttribute('data-theme', appState.profile.theme);
+        document.getElementById('themeIcon').className = appState.profile.theme === 'dark' ? 'fa-solid fa-moon' : 'fa-solid fa-sun';
+      }
+      renderAll();
+      checkBackendHealth();
+    });
+  </script>
+</body>
+</html>
